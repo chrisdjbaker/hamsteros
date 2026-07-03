@@ -13,5 +13,8 @@ Thumbs.db
 # AI agent metadata
 # .claude/
 
+# AICODE framework (kept local, not published)
+AICODE/
+
 # Build output (assembled binaries + floppy image + screenshots)
 build/
