@@ -21,15 +21,34 @@ make run        # opens a QEMU window running HamsterOS
 ```
 
 You'll land at the `[Eek?]` shell. Try `ver`, `help`, `list`, `snet send hi`, `restart`.
-To quit QEMU: close the window, or press **Ctrl-A** then **X** in the terminal (serial mode), or use
-the QEMU menu.
+To quit QEMU: close the window or use the QEMU menu.
+
+## Display, scaling & controls
+
+HamsterOS renders at **640×480** (VGA mode 12h — hardcoded in the OS), so on a Retina display QEMU's
+default 1:1 view is a tiny box. The run targets pass `-display cocoa,zoom-to-fit=on`, which stretches
+the image to fill the window — **drag any window corner to resize**, and it scales with you.
+
+```sh
+make run              # scalable window (resize by dragging a corner)
+make run-fullscreen   # start filling the whole screen
+```
+
+| Keys (macOS) | Action |
+|---|---|
+| **Ctrl + ⌥ + F** | Toggle fullscreen |
+| **Ctrl + ⌥** | Release the mouse back to macOS |
+
+Scaling 640×480 up looks a little soft — that's just pixel stretching; the OS can't output a higher
+resolution without editing its source.
 
 ## Make targets
 
 | Command | What it does |
 |---|---|
 | `make` | Assemble `src/*.asm` and build `build/hamsteros.img` (1.44MB FAT12 floppy) |
-| `make run` | Boot the image in a QEMU window |
+| `make run` | Boot in a scalable QEMU window (resize by dragging a corner) |
+| `make run-fullscreen` | Boot filling the whole screen |
 | `make run-serial` | Boot with the serial console mirrored to your terminal |
 | `make screenshot` | Boot headless and save `build/hamsteros.png` (used to verify it boots) |
 | `make clean` | Remove build artifacts |
@@ -42,7 +61,7 @@ the QEMU menu.
   - `hamos.asm` — an outdated single-file precursor (reference only)
 - `hamsteros/`, `CVSROOT/` — the original CVS repository (upstream history; left untouched)
 - `Makefile`, `scripts/screenshot.sh` — the macOS build/run harness (the new part)
-- `AICODE/`, `steps/`, `logs/`, `log.md` — engineering process files (see `AICODE/README.md`)
+- `steps/`, `logs/`, `log.md` — engineering process files (plan + logs)
 
 ## Other ways to run it
 
