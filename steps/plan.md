@@ -54,9 +54,11 @@ can regression-test commands, not just the boot screen.
 visible/loopbackable.
 **Verification:** `snet send <msg>` shows up on the host serial console.
 
-### 2.4 — Configure a git remote and push
+### 2.4 — Configure a git remote and push  ✅ done
 **Goal:** back the repo up to a remote (GitHub/GitLab) so history isn't local-only.
 **Verification:** `git push -u origin main` succeeds and is confirmed on the remote.
+**Notes:** Public repo created at https://github.com/chrisdjbaker/hamsteros (account chrisdjbaker).
+`main` tracks `origin/main`; verified remote HEAD == local (no divergence) and visibility = PUBLIC.
 
 ---
 

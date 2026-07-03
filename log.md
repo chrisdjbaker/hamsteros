@@ -30,5 +30,13 @@ banner, "Serial Net"/mouse init lines, and the `[Eek?]` shell prompt. Screenshot
 `build/hamsteros.png`. Both `boot.asm` (512B, `55AA` signature) and `kernel.asm` assemble cleanly
 (only harmless `label-orphan` NASM warnings from the original code style).
 
-**Not yet done:** git remote/push (none configured); interactive keyboard driving under automation;
-optional UTM import notes.
+**Not yet done:** interactive keyboard driving under automation; optional UTM import notes.
+
+## 2026-07-03 — Publish to GitHub (step 2.4)
+
+Created a public repo and pushed `main`.
+
+- Repo: https://github.com/chrisdjbaker/hamsteros (account `chrisdjbaker`, visibility PUBLIC)
+- `gh repo create hamsteros --public --source=. --remote=origin --push`
+- **Verified:** remote `refs/heads/main` == local `5381eff`; `git log @{u}..` and `..@{u}` both empty
+  (no divergence); `gh repo view` reports PUBLIC. Step 2.4 marked done.
