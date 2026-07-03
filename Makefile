@@ -18,7 +18,11 @@ KERNEL  := $(BUILD)/kernel.bin
 # mtools: operate on a bare image with no drive letter config, don't nag about it
 export MTOOLS_SKIP_CHECK := 1
 
-.PHONY: all run run-serial screenshot clean
+.PHONY: all run run-fullscreen run-serial screenshot clean
+
+# HamsterOS renders at 640x480 (VGA mode 12h). zoom-to-fit scales it up so it
+# isn't a tiny box on a Retina display; drag the window bigger or go fullscreen.
+QEMU_DISPLAY := -display cocoa,zoom-to-fit=on
 
 all: $(IMG)
 
@@ -45,10 +49,13 @@ $(IMG): $(BOOT) $(KERNEL) | $(BUILD)
 	@echo "Built $(IMG)"
 
 run: $(IMG)
-	qemu-system-i386 -drive file=$(IMG),format=raw,if=floppy -boot a
+	qemu-system-i386 -drive file=$(IMG),format=raw,if=floppy -boot a $(QEMU_DISPLAY)
+
+run-fullscreen: $(IMG)
+	qemu-system-i386 -drive file=$(IMG),format=raw,if=floppy -boot a $(QEMU_DISPLAY) -full-screen
 
 run-serial: $(IMG)
-	qemu-system-i386 -drive file=$(IMG),format=raw,if=floppy -boot a -serial stdio
+	qemu-system-i386 -drive file=$(IMG),format=raw,if=floppy -boot a $(QEMU_DISPLAY) -serial stdio
 
 # Headless boot that captures a PNG of the screen, for automated verification.
 screenshot: $(IMG)
